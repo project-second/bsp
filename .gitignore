@@ -1,0 +1,19 @@
+# Kernel build outputs
+*.cmd
+*.ko
+*.mod
+*.mod.c
+*.o
+*.order
+*.symvers
+.cache.mk
+.tmp_versions/
+Module.symvers
+modules.order
+
+# Device tree build outputs
+*.dtbo
+
+# Editor and OS files
+.DS_Store
+*.swp

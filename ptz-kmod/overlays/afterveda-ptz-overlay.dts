@@ -1,0 +1,37 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2711", "brcm,bcm2712";
+
+	fragment@0 {
+		target = <&gpio>;
+		__overlay__ {
+			afterveda_ptz_pwm_pins: afterveda_ptz_pwm_pins {
+				brcm,pins = <18 19>;
+				brcm,function = <2 2>;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&pwm>;
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <&afterveda_ptz_pwm_pins>;
+			status = "okay";
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			afterveda_ptz: afterveda-ptz {
+				compatible = "afterveda,ptz-pwm";
+				pwms = <&pwm 0 20000000 0>, <&pwm 1 20000000 0>;
+				pwm-names = "pan", "tilt";
+				status = "okay";
+			};
+		};
+	};
+};
